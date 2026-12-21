@@ -1,0 +1,6 @@
+# =============================================================================
+# service_contexts - SELinux service context mappings for arianad
+# Target: Android 6.0 Marshmallow SELinux policy format
+# =============================================================================
+
+arianad                                 u:object_r:arianad_socket:s0

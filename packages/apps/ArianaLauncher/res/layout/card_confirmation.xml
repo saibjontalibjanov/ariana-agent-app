@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginLeft="24dp"
+    android:layout_marginRight="24dp"
+    android:background="@drawable/glass_card_bg"
+    android:elevation="16dp"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Risk level bar at top -->
+    <View
+        android:id="@+id/confirm_risk_bar"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginBottom="16dp"
+        android:background="@color/accent_amber" />
+
+    <!-- Lock icon -->
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:src="@android:drawable/ic_lock_lock"
+        android:tint="@color/accent_amber" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/confirm_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="sans-serif-medium"
+        android:text="Authorization Required"
+        android:textColor="@color/accent_amber"
+        android:textSize="18sp" />
+
+    <!-- Description -->
+    <TextView
+        android:id="@+id/confirm_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Ariana requests permission to execute a privileged action."
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <!-- Action detail box -->
+    <TextView
+        android:id="@+id/confirm_action_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@color/background_primary"
+        android:fontFamily="monospace"
+        android:padding="12dp"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp" />
+
+    <!-- Fingerprint auth section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/confirm_fingerprint_icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="4dp"
+            android:src="@android:drawable/ic_partial_secure"
+            android:tint="@color/accent_cyan"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/confirm_fingerprint_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Hold-to-authorize progress bar -->
+    <ProgressBar
+        android:id="@+id/confirm_hold_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="8dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@android:drawable/progress_horizontal"
+        android:visibility="gone" />
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/confirm_deny_btn"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginRight="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_deny_bg"
+            android:text="DENY"
+            android:textColor="@color/status_error"
+            android:textSize="14sp" />
+
+        <FrameLayout
+            android:id="@+id/confirm_authorize_btn"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_authorize_bg">
+
+            <TextView
+                android:id="@+id/confirm_authorize_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="AUTHORIZE"
+                android:textColor="@color/background_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>
