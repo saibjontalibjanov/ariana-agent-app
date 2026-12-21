@@ -1,0 +1,97 @@
+# =============================================================================
+# arianad.te - SELinux Type Enforcement policy for arianad daemon
+# Target: Android 6.0 Marshmallow (API 23) SELinux policy format
+# =============================================================================
+
+# Declare arianad domain and executable type
+type arianad, domain;
+type arianad_exec, exec_type, file_type;
+
+# Declare socket type for Unix Domain Socket IPC
+type arianad_socket, file_type;
+
+# Domain transition: init starts arianad, transitions into arianad domain
+init_daemon_domain(arianad)
+
+# ---------------------------------------------------------------------------
+# Unix Domain Socket permissions
+# arianad creates and manages /dev/socket/arianad
+# ---------------------------------------------------------------------------
+allow arianad arianad_socket:sock_file { create setattr unlink };
+allow arianad arianad_socket:unix_stream_socket {
+    create bind listen accept read write getattr setattr setopt shutdown
+};
+
+# Allow system_app (ArianaLauncher when installed as system app) to connect
+allow system_app arianad_socket:sock_file { read write getattr };
+allow system_app arianad_socket:unix_stream_socket { connectto read write getattr };
+allow system_app arianad:unix_stream_socket { connectto read write getattr };
+
+# Allow platform_app to connect (fallback for non-priv-app signing)
+allow platform_app arianad_socket:sock_file { read write getattr };
+allow platform_app arianad_socket:unix_stream_socket { connectto read write getattr };
+allow platform_app arianad:unix_stream_socket { connectto read write getattr };
+
+# ---------------------------------------------------------------------------
+# Input injection via /dev/input/* character devices
+# Required for dispatching AI-driven touch and key events
+# ---------------------------------------------------------------------------
+allow arianad input_device:dir { open read search };
+allow arianad input_device:chr_file { open read write ioctl getattr };
+
+# ---------------------------------------------------------------------------
+# Shell execution for system tool calls
+# arianad executes am, settings, input, and other system binaries
+# ---------------------------------------------------------------------------
+allow arianad shell_exec:file { read execute execute_no_trans getattr open };
+allow arianad system_file:file { read execute execute_no_trans getattr open };
+allow arianad toolbox_exec:file { read execute execute_no_trans getattr open };
+
+# Allow forking for shell command execution
+allow arianad self:process { fork sigchld };
+
+# Allow arianad to read /system directory structure
+allow arianad system_file:dir { open read search getattr };
+
+# ---------------------------------------------------------------------------
+# Logging via logd socket (Android 6.0 uses logd)
+# ---------------------------------------------------------------------------
+allow arianad logd:unix_dgram_socket { sendto };
+allow arianad logdr_socket:sock_file { write };
+
+# Fallback: direct log device access if logd unavailable
+allow arianad log_device:chr_file { open write };
+
+# ---------------------------------------------------------------------------
+# Property access (read system properties, set ariana-specific ones)
+# ---------------------------------------------------------------------------
+allow arianad default_prop:property_service { set };
+allow arianad property_socket:sock_file { write };
+allow arianad init:unix_stream_socket { connectto };
+
+# ---------------------------------------------------------------------------
+# File access
+# arianad may read its own config from /system/etc/arianad/
+# ---------------------------------------------------------------------------
+allow arianad system_file:file { read getattr open };
+
+# Temp file access for command output capture
+allow arianad tmpfs:file { read write create open getattr };
+allow arianad tmpfs:dir { read write create open search getattr add_name remove_name };
+
+# ---------------------------------------------------------------------------
+# Process and self permissions
+# ---------------------------------------------------------------------------
+allow arianad self:capability { net_admin sys_admin kill };
+allow arianad self:process { setpgid setsched getsched };
+
+# ---------------------------------------------------------------------------
+# Explicit denials - arianad MUST NOT access the network or user data
+# ---------------------------------------------------------------------------
+# arianad has no business making network connections; all cloud communication
+# flows through ArianaLauncher's Java HttpURLConnection in userspace.
+neverallow arianad domain:{ tcp_socket udp_socket rawip_socket } *;
+
+# arianad must never read private app data directories
+neverallow arianad app_data_file:file { read write open };
+neverallow arianad app_data_file:dir { read search open };

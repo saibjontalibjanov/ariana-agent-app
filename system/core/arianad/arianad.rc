@@ -1,0 +1,13 @@
+# arianad init.rc service definition
+# Placed alongside Android.mk; the build system installs it to /system/etc/init/
+
+service arianad /system/bin/arianad
+    class main
+    user system
+    group system shell input
+    socket arianad stream 0660 system system
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start arianad

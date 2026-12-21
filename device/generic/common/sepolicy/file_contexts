@@ -1,0 +1,13 @@
+# =============================================================================
+# file_contexts - SELinux file context mappings for arianad
+# Target: Android 6.0 Marshmallow SELinux policy format
+# =============================================================================
+
+# arianad daemon binary
+/system/bin/arianad                     u:object_r:arianad_exec:s0
+
+# arianad Unix Domain Socket
+/dev/socket/arianad                     u:object_r:arianad_socket:s0
+
+# arianad configuration directory
+/system/etc/arianad(/.*)?               u:object_r:system_file:s0

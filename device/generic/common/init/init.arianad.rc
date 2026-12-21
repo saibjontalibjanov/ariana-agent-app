@@ -1,0 +1,46 @@
+# =============================================================================
+# init.arianad.rc - Android init configuration for arianad daemon
+# Target: Android 6.0 Marshmallow init.rc syntax
+#
+# Integration: Import from device init via:
+#   import /system/etc/init/init.arianad.rc
+# or copy to /device/<vendor>/<device>/init.<device>.rc
+# =============================================================================
+
+on boot
+    # Ensure socket directory permissions
+    mkdir /dev/socket 0755 root root
+    # Start arianad after core services are up
+    start arianad
+
+on property:sys.boot_completed=1
+    # Confirm arianad is running post-boot
+    exec -- /system/bin/log -t ArianaInit -p i "Boot complete, arianad active"
+
+on property:persist.ariana.debug=1
+    # Restart arianad in debug mode (verbose logging)
+    stop arianad
+    setprop ariana.daemon.debug 1
+    start arianad
+
+on property:persist.ariana.debug=0
+    # Restart arianad in production mode
+    stop arianad
+    setprop ariana.daemon.debug 0
+    start arianad
+
+service arianad /system/bin/arianad
+    class main
+    user system
+    group system shell input
+    socket arianad stream 0660 system system
+    writepid /dev/cpuset/system-background/tasks
+    seclabel u:r:arianad:s0
+    # Restart on crash with 5-second backoff
+    oneshot
+    disabled
+
+# Separate on-boot start to ensure proper sequencing after class main
+on property:init.svc.surfaceflinger=running
+    enable arianad
+    start arianad

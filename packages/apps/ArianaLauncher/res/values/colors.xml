@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_primary">#FF060A10</color>
+    <color name="background_card">#FF0D1117</color>
+    <color name="accent_cyan">#FF00E5FF</color>
+    <color name="accent_amber">#FFFFB300</color>
+    <color name="text_primary">#FFE0E0E0</color>
+    <color name="text_secondary">#FFB0BEC5</color>
+    <color name="status_active">#FF00E676</color>
+    <color name="status_pending">#FFFFB300</color>
+    <color name="status_error">#FFFF5252</color>
+    <color name="glass_overlay">#CC1A1E2E</color>
+    <color name="glass_stroke">#2000E5FF</color>
+    <color name="core_glow_inner">#FF00E5FF</color>
+    <color name="core_glow_outer">#FF0091EA</color>
+    <color name="input_bar_bg">#FF1A1E2E</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

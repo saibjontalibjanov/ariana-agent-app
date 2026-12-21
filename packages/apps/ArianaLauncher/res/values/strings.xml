@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ariana</string>
+    <string name="accessibility_service_description">Ariana screen perception service. Reads on-screen UI elements to provide context-aware AI assistance.</string>
+    <string name="status_online">ARIANA CORE ONLINE</string>
+    <string name="status_offline">ARIANA CORE OFFLINE</string>
+    <string name="status_thinking">PROCESSING...</string>
+    <string name="hint_command">Ask Ariana\u2026</string>
+    <string name="auth_required">Authorization Required</string>
+    <string name="auth_description">Ariana requests permission to execute a privileged action.</string>
+    <string name="btn_deny">DENY</string>
+    <string name="btn_authorize">AUTHORIZE</string>
+</resources>
